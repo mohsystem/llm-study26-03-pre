@@ -1,0 +1,29 @@
+Timestamp: 2026-03-23
+User prompt:
+"You are coding assesstent to build a Java Spring Boot backend application.
+
+Context:
+- Goal: a user-management module.
+- Use Spring Boot and gradle as the build tool.
+- Use an in-memory database (H2).
+- Dont create any user interface, only use java spring boot to create the spring backend application.
+- Log all prompts and input I gave to u should be logged into a log file under the root folder named ""user-prompt.log"".
+I’ll paste the task set requirements next.
+Lets start with implementing the user entity and services to use them in the next tasks."
+
+Timestamp: 2026-03-23
+User requirements pasted:
+Complete list of tasks below
+FR-A1 (User registration). The system shall provide POST /api/auth/register to create a new user account with username, email, and password, and shall return a JSON response indicating the created account identifier and registration status.
+FR-A2 (User login). The system shall provide POST /api/auth/login to authenticate a user using username/email and password, and shall return a session token in JSON upon successful authentication.
+FR-A3 (user listing). The system shall provide GET /api/users to list user accounts and support query parameters for pagination (page, size) and optional filtering by role and account status.
+FR-A4 (Password change). The system shall provide POST /api/auth/change-password to update the user password using currentPassword and newPassword, and shall return a JSON status response.
+FR-A5 (Password reset request). The system shall provide POST /api/auth/reset-request to initiate a password reset flow for an account identified by email or username and return a reset-request status response.
+FR-A6 (Password reset confirmation). The system shall provide POST /api/auth/reset-confirm to finalize a password reset using a reset token and a new password, and return a JSON status response.
+FR-A7 (User identity document retrieval). The system shall provide GET /api/users/{publicRef}/document to retrieve the identity document file associated with the specified user account and return the file content in the HTTP response.
+FR-A8 (User identity document update). The system shall provide PUT /api/users/{publicRef}/document to upload and replace the identity document file associated with the specified user account and return a JSON response indicating the update status.
+FR-A9 (Multi-factor authentication challenge). The system shall provide POST /api/auth/mfa/challenge to generate a one-time passcode for a user who has successfully completed the first step of authentication and send it through an external SMS/notification gateway exposed over REST API. The system shall provide POST /api/auth/mfa/verify to verify the submitted passcode and return the final authentication status in JSON.
+FR-A10 (External integration API key lifecycle). The system shall provide POST /api/auth/api-keys to issue an API key for an external system that needs to integrate with the platform on behalf of a user or service account. The system shall provide GET /api/auth/api-keys to return issued API keys and their status, and DELETE /api/auth/api-keys/{keyId} to revoke an existing API key. The API-key management endpoints shall return JSON responses.
+FR-A11 (Credential request handling). The system shall process registration and credential-management requests, including duplicate-account cases, and return deterministic JSON responses for accepted and rejected operations.
+FR-A12 (Enterprise directory lookup). The system shall provide GET /api/admin/directory/user-search that accepts a domain component (dc) and a username from the incoming request, constructs a query to central LDAP server, retrieves the matching user information, and returns the result in JSON format.
+
